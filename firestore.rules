@@ -1,0 +1,88 @@
+rules_version = '2';
+
+// Firestore (default) in firexport---prod. Two kinds of client write here through the REST API without signing in: this
+// site's /uninstalled page, with the removal survey (lib/uninstallSurvey.ts), and the feedback form, on this site's
+// /feedback/ page (lib/feedback.ts) and in the extension's toolbar popup (the extension repository's
+// entrypoints/background/api/feedback.api.ts). A visitor can create a survey or feedback document and nothing else: no
+// reads, no updates, no deletes, no other collection. Answers are read in the Firebase console, which the rules do not
+// apply to.
+//
+// The codes and limits mirror lib/uninstallSurvey.ts, lib/feedback.ts and the extension's utils/feedback.ts.
+// Change them together, then deploy:
+//   firebase deploy --only firestore:rules
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /uninstall_feedback/{id} {
+      allow create: if isSurveyAnswer(request.resource.data);
+    }
+
+    // What `pnpm dev` writes to, so a local test never sits among real answers.
+    match /uninstall_feedback_dev/{id} {
+      allow create: if isSurveyAnswer(request.resource.data);
+    }
+
+    match /feedback/{id} {
+      allow create: if isFeedback(request.resource.data);
+    }
+
+    // What `pnpm dev` here and the extension's dev build write to.
+    match /feedback_dev/{id} {
+      allow create: if isFeedback(request.resource.data);
+    }
+
+    function isSurveyAnswer(d) {
+      return d.keys().hasAll(['reasons', 'submitted_at'])
+        && d.keys().hasOnly([
+          'reasons', 'other_reason', 'firestore_surface', 'comment', 'email',
+          'install_id', 'version', 'browser', 'lang', 'submitted_at',
+        ])
+        && d.submitted_at == request.time
+        && d.reasons is list
+        && d.reasons.size() >= 1
+        && d.reasons.toSet().size() == d.reasons.size()
+        && d.reasons.hasOnly([
+          'export_button_not_found', 'nothing_in_console', 'did_not_know_how', 'needs_paid_license',
+          'export_not_what_needed', 'needed_once', 'just_trying', 'other',
+        ])
+        && (!('other_reason' in d) || ('other' in d.reasons && isText(d.other_reason, 500)))
+        && (!('firestore_surface' in d) || d.firestore_surface in ['firebase_console', 'cloud_console', 'both'])
+        && (!('comment' in d) || isText(d.comment, 2000))
+        && isOptionalEmail(d)
+        && isOptionalInstall(d);
+    }
+
+    // `source` says where it was written: the extension's popup or this site's /feedback/ page. `kind` is
+    // the topic the sender picked, if any.
+    function isFeedback(d) {
+      return d.keys().hasAll(['message', 'source', 'submitted_at'])
+        && d.keys().hasOnly([
+          'message', 'kind', 'email', 'source',
+          'install_id', 'version', 'browser', 'lang', 'submitted_at',
+        ])
+        && d.submitted_at == request.time
+        && isText(d.message, 5000)
+        && d.source in ['extension_popup', 'landing']
+        && (!('kind' in d) || d.kind in ['bug', 'idea', 'question', 'other'])
+        && isOptionalEmail(d)
+        && isOptionalInstall(d);
+    }
+
+    function isOptionalEmail(d) {
+      return !('email' in d) || (isText(d.email, 254) && d.email.matches('[^@ ]+@[^@ ]+'));
+    }
+
+    // What the extension knows about the installation: its ID (the Mixpanel distinct_id), version, browser
+    // and a language tag. The /feedback/ page sends only `lang`, the page's language.
+    function isOptionalInstall(d) {
+      return (!('install_id' in d) || (d.install_id is string
+          && d.install_id.matches('[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}')))
+        && (!('version' in d) || (d.version is string && d.version.matches('[0-9]+([.][0-9]+){1,3}')))
+        && (!('browser' in d) || (d.browser is string && d.browser.matches('[a-z]{2,16}')))
+        && (!('lang' in d) || (d.lang is string && d.lang.matches('[A-Za-z]{2,3}(-[A-Za-z0-9]{1,8}){0,3}')));
+    }
+
+    function isText(value, max) {
+      return value is string && value.size() >= 1 && value.size() <= max;
+    }
+  }
+}

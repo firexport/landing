@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.firebase/
+.firebaserc
+
+# Local settings. .env.example lists them.
+.env
+.env.*
+!.env.example
+
+.claude/
+.idea/
+.vscode/
+.DS_Store
+*.log
+*.tsbuildinfo

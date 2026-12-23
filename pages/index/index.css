@@ -1,0 +1,229 @@
+/* Display, body and utility faces (one request): Bricolage Grotesque for headings, Instrument Sans for text,
+   JetBrains Mono for file names, console paths and values. CJK pages fall back to the system's fonts. */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:ital,wght@0,400..700;1,400&family=JetBrains+Mono:wght@400..600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-space-default: 'Instrument Sans';
+    --font-space-display: 'Bricolage Grotesque';
+    --font-space-mono: 'JetBrains Mono';
+    --hard-shadow: 0px 29px 52px 0px rgba(0, 0, 0, 0.4),
+      22px 25px 16px 0px rgba(0, 0, 0, 0.2);
+    --hard-shadow-left: 0px 29px 52px 0px rgba(0, 0, 0, 0.4),
+      -22px 25px 16px 0px rgba(0, 0, 0, 0.2);
+    /* If you use Shadcn UI already, you should already have these variables defined. The page is "Warm paper"
+       (data/config/colors.js): a cream background, a warm ink for text, warm borders. */
+    --background: 40 38% 97%;
+    --foreground: 24 10% 10%;
+    --card: 40 38% 97%;
+    --card-foreground: 24 10% 10%;
+    --popover: 40 38% 97%;
+    --popover-foreground: 24 10% 10%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 25 6% 38%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 30 12% 87%;
+    --input: 30 12% 87%;
+    --radius: 0.5rem;
+    --primary-lighter-hex: theme('colors.primary.200');
+    --secondary-lighter-hex: theme('colors.secondary.200');
+    --primary-dark-hex: theme('colors.primary.800');
+    --secondary-dark-hex: theme('colors.secondary.800');
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  .dark {
+    /* If you use Shadcn UI already, you can skip this block. */
+    --background: 20 14.3% 4.1%;
+    --foreground: 0 0% 95%;
+    --card: 24 9.8% 10%;
+    --card-foreground: 0 0% 95%;
+    --popover: 0 0% 9%;
+    --popover-foreground: 0 0% 95%;
+    --primary-foreground: 144.9 80.4% 10%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 12 6.5% 15.1%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 85.7% 97.3%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+  }
+
+  *,
+  ::before,
+  ::after {
+    @apply border-gray-100 dark:border-neutral-800;
+  }
+
+  /* On html, not on every element (Page UI's `* { font-sans }`), so a `font-mono` block keeps the face for the
+     spans inside it. Preflight makes buttons and inputs inherit. */
+  html {
+    @apply font-sans;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-semibold font-display;
+    text-wrap: balance;
+  }
+
+  h1,
+  h2 {
+    letter-spacing: -0.02em;
+  }
+
+  /* Korean puts spaces between words: break lines there, not inside a word. */
+  :lang(ko) {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  /* CJK headings fall back to the system's CJK faces, which need their normal spacing. */
+  :is(:lang(ja), :lang(ko), :lang(zh)) :is(h1, h2) {
+    letter-spacing: normal;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary-500 ring-offset-2 ring-offset-background rounded-sm;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /**
+   * Perspective (used for images etc.)
+   */
+  .perspective-none {
+    transform: none;
+  }
+
+  .perspective-left {
+    box-shadow: var(--hard-shadow);
+    transform: perspective(400em) rotateY(-15deg) rotateX(6deg)
+      skew(-8deg, 4deg) translate3d(-4%, -2%, 0) scale(0.8);
+  }
+
+  .perspective-right {
+    box-shadow: var(--hard-shadow-left);
+    transform: perspective(400em) rotateY(15deg) rotateX(6deg) skew(8deg, -4deg)
+      translate3d(4%, -2%, 0) scale(0.8);
+  }
+
+  .perspective-bottom {
+    box-shadow: var(--hard-shadow);
+    transform: translateY(-4%) perspective(400em) rotateX(18deg) scale(0.9);
+  }
+
+  .perspective-bottom-lg {
+    box-shadow: var(--hard-shadow);
+    transform: perspective(400em) translate3d(0, -6%, 0) rotateX(34deg)
+      scale(0.8);
+  }
+
+  .perspective-paper {
+    box-shadow: var(--hard-shadow);
+    transform: rotateX(40deg) rotate(40deg) scale(0.8);
+  }
+
+  .perspective-paper-left {
+    box-shadow: var(--hard-shadow-left);
+    transform: rotateX(40deg) rotate(-40deg) scale(0.8);
+  }
+
+  /**
+   * Custom shadows
+   */
+  .hard-shadow {
+    box-shadow: var(--hard-shadow);
+  }
+
+  .hard-shadow-left {
+    box-shadow: var(--hard-shadow-left);
+  }
+
+  .faq li h3 {
+    @apply font-semibold text-lg;
+  }
+
+  .nav-link-active {
+    @apply py-2 rounded text-primary-700 dark:text-slate-400;
+  }
+
+  .nav-link {
+    @apply opacity-100 text-slate-900 dark:text-slate-200 hover:text-primary-700 dark:hover:text-secondary-100 transition-all;
+  }
+
+  /**
+   * Container utilities
+   */
+  .container-narrow {
+    @apply max-w-4xl;
+  }
+
+  .container-wide {
+    @apply xl:max-w-6xl;
+  }
+
+  .container-ultrawide {
+    @apply xl:max-w-7xl;
+  }
+}
+
+/* The features explorer's progress bar under the current tab (components/landing/console/FeatureExplorer.tsx). */
+@keyframes fx-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* The home page's hero (components/landing/console/HeroLayers.tsx): the console underneath, Firexport's controls
+   (`.fx-mark`) lifted onto a layer above it. Visibility, not opacity, on the top layer: a child can be visible inside a
+   hidden parent, so the window, its text and its shadows vanish and only Firexport's controls stay. */
+.fx-base {
+  filter: grayscale(0.85);
+}
+
+.fx-base .fx-mark {
+  opacity: 0.2;
+}
+
+.fx-top {
+  visibility: hidden;
+}
+
+.fx-top .fx-mark {
+  visibility: visible;
+  filter: drop-shadow(0 12px 14px theme('colors.primary.600 / 0.28'));
+}
