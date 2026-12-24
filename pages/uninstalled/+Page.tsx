@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 
 import logo from '@/assets/logo.png';
 import { UninstallSurvey } from '@/components/uninstalled/UninstallSurvey';
+import { GITHUB_ISSUES_NAME, NEW_ISSUE_URL } from '@/data/config/github';
 import { siteConfig } from '@/data/config/site';
 import { webStoreUrl } from '@/data/config/webStore';
 import { LOCALE_TAGS, localizePath, resolveLocale, type Locale } from '@/lib/i18n/locale';
@@ -45,6 +46,11 @@ export default function Page() {
       {siteConfig.supportEmail}
     </a>
   );
+  const issues = (
+    <a className="underline" href={NEW_ISSUE_URL} target="_blank" rel="noopener noreferrer">
+      {GITHUB_ISSUES_NAME}
+    </a>
+  );
 
   return (
     <main className="min-h-screen flex flex-col items-center px-4 py-12 md:py-20">
@@ -75,7 +81,7 @@ export default function Page() {
                 </p>
               ) : null}
               <p>{fill(m.uninstalled.cloudBackup, { email })}</p>
-              <p>{fill(m.uninstalled.questions, { email })}</p>
+              <p>{fill(m.uninstalled.questions, { issues })}</p>
             </div>
           </LocaleProvider>
         ) : null}

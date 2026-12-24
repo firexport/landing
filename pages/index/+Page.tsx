@@ -10,6 +10,8 @@ import type { Messages } from '@/lib/i18n/messages/en';
 import { FREE_PLAN, PLAN_AUDIENCES, PRO_PLANS, type PlanAudience } from '@/data/config/pricingData';
 import Header from '@/components/shared/Header';
 import Footer from '@/components/shared/Footer';
+import GithubIcon from '@/components/shared/GithubIcon';
+import { GITHUB_URL, NEW_ISSUE_URL } from '@/data/config/github';
 import { siteConfig } from '@/data/config/site';
 import { webStoreUrl } from '@/data/config/webStore';
 import { Button } from '@/components/shared/ui/button';
@@ -25,8 +27,8 @@ import reddit from '@/assets/reddit.png';
 // icon with a few words, and one look runs through all of it: the same centred heading and the same console, drawn with
 // components/landing/console/kit.tsx, Firexport's controls ringed in the primary colour (data/config/colors.js).
 //
-// Sections, in order: the hero (Built for Firebase, the title, one short line, the install button, and the console with
-// Firexport lifted off it as a layer — HeroLayers.tsx); #reviews (real quotes); #features (every place Firexport adds
+// Sections, in order: the hero (Built for Firebase, the title, one short line, the install and GitHub buttons, and the
+// console with Firexport lifted off it as a layer — HeroLayers.tsx); #reviews (real quotes); #features (every place Firexport adds
 // to, one console screen at a time, each feature's close-up card on demand — FeatureExplorer.tsx); #pricing; #compare
 // (what Pro changes, at a glance); #faq; the closing button. Every feature Firexport adds is on it; Export is one among
 // the rest, not the lead. It promises nothing that hasn't shipped. The header links to #features, #pricing and #faq.
@@ -62,6 +64,9 @@ export default function Page() {
   const link = (href: string, text: string) => (
     <a href={href} className="underline underline-offset-2">{text}</a>
   );
+  const outLink = (href: string, text: string) => (
+    <a href={href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{text}</a>
+  );
   const emailLink = link(`mailto:${siteConfig.supportEmail}`, siteConfig.supportEmail);
 
   const faqItems = (Object.keys(home.faq) as Array<keyof typeof home.faq>).map((key) => {
@@ -73,13 +78,18 @@ export default function Page() {
       };
     }
 
+    if (key === 'openSource') {
+      const openSource = home.faq.openSource;
+      return { question: openSource.question, answer: <>{fill(openSource.answer, { github: outLink(GITHUB_URL, 'GitHub') })}</> };
+    }
+
     if (key === 'feedback') {
       const feedback = home.faq.feedback;
       return {
         question: feedback.question,
         answer: (
           <>
-            {fill(feedback.answer, { form: link(sitePath(siteConfig.feedbackPath), feedback.formLink), email: emailLink })}
+            {fill(feedback.answer, { github: outLink(NEW_ISSUE_URL, 'GitHub'), email: emailLink })}
             <br />
             {fill(feedback.shipped, { changelog: link(sitePath(siteConfig.changelogPath), feedback.changelogLink) })}
           </>
@@ -91,13 +101,22 @@ export default function Page() {
     return { question: entry.question, answer: <Lines lines={entry.lines} /> };
   });
 
-  const install = (
-    <Button size="xl" asChild>
-      <a target="_blank" rel="noreferrer" href={webStoreUrl('hero')}>
-        <img src={chrome} alt="" className="mr-2 inline" width={18} height={18} />
-        <span>{home.hero.cta}</span>
-      </a>
-    </Button>
+  // Install, and the repository next to it: in the hero and in the closing section.
+  const callToAction = (campaign: 'hero' | 'bottom') => (
+    <div className="flex flex-wrap items-center justify-center gap-3">
+      <Button size="xl" asChild>
+        <a target="_blank" rel="noreferrer" href={webStoreUrl(campaign)}>
+          <img src={chrome} alt="" className="mr-2 inline" width={18} height={18} />
+          <span>{home.hero.cta}</span>
+        </a>
+      </Button>
+      <Button size="xl" variant="outline" asChild>
+        <a target="_blank" rel="noopener noreferrer" href={GITHUB_URL}>
+          <GithubIcon className="mr-2 h-5 w-5" />
+          <span>{home.hero.github}</span>
+        </a>
+      </Button>
+    </div>
   );
 
   return (
@@ -120,7 +139,7 @@ export default function Page() {
             </span>
             <h1 className="max-w-4xl text-4xl font-bold leading-[1.05] md:text-6xl lg:text-7xl">{home.hero.title}</h1>
             <p className="max-w-xl text-lg text-muted-foreground md:text-xl">{home.hero.description}</p>
-            {install}
+            {callToAction('hero')}
             <div className="mt-10 w-full">
               <HeroLayers />
             </div>
@@ -177,12 +196,7 @@ export default function Page() {
           <div className="container-wide mx-auto flex flex-col items-center gap-5 text-center">
             <SectionTitle>{home.ctaTitle}</SectionTitle>
             <p className="text-lg text-muted-foreground">{home.ctaDescription}</p>
-            <Button size="xl" asChild>
-              <a target="_blank" rel="noreferrer" href={webStoreUrl('bottom')}>
-                <img src={chrome} alt="" className="mr-2 inline" width={18} height={18} />
-                <span>{home.hero.cta}</span>
-              </a>
-            </Button>
+            {callToAction('bottom')}
           </div>
         </section>
       </main>

@@ -19,6 +19,7 @@ import { STORE_LOCALES } from './store-locales.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const out = path.resolve(here, '../listing');
 const PRIVACY_URL = 'https://firexport.dev/privacy/';
+const GITHUB_URL = 'https://github.com/firexport/firexport';
 const DESCRIPTION_LIMIT = 16000;
 
 /** The description's grouping and order, by hand: screenshot 5's, the most used first (screens.tsx `FEATURE_ORDER`). */
@@ -73,6 +74,9 @@ function description(messages, store) {
     '',
     home.faq.data.question,
     home.faq.data.answer.replace('{link}', `${home.privacyLink} (${PRIVACY_URL})`),
+    '',
+    home.faq.openSource.question,
+    home.faq.openSource.answer.replace('{github}', `GitHub (${GITHUB_URL})`),
     '',
     'https://firexport.dev',
     TRADEMARK[store],

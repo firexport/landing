@@ -83,6 +83,7 @@ export const ko: Messages = {
       title: 'Firebase 콘솔에 꼭 필요했던 도구들',
       description: 'AI 에이전트가 Firebase를 관리해도, 콘솔은 여전히 열게 되죠. 부족한 기능은 Firexport가 채워요.',
       cta: 'Chrome에 무료로 추가하기',
+      github: 'GitHub에 공개된 오픈소스',
     },
     reviews: {
       title: '사용자 후기',
@@ -217,6 +218,11 @@ export const ko: Messages = {
         answer:
           'Firexport는 사용 분석 데이터를 Mixpanel로 보내요. 여기에는 Firebase 콘솔에 로그인한 이메일 주소와 콘솔 페이지 주소가 포함돼요. 내보낸 파일은 브라우저 안에서 만들어지고, 어디에도 업로드되지 않아요. 수집하는 항목은 {link}에 모두 나와 있어요.',
       },
+      openSource: {
+        question: 'Firexport는 오픈소스인가요?',
+        answer:
+          '네. Pro를 포함한 익스텐션 코드가 GPL-3.0으로 {github}에 공개돼 있어요. 무엇을 하는지 코드로 확인하고, 직접 빌드하고, 수정을 보낼 수 있어요.',
+      },
       collection: {
         question: '컬렉션 전체나 하위 컬렉션도 내보낼 수 있나요?',
         lines: [
@@ -255,8 +261,7 @@ export const ko: Messages = {
       },
       feedback: {
         question: '피드백이나 버그 제보는 어떻게 하나요?',
-        answer: '{form}으로 남기거나 {email}로 메일 주세요. 개발자에게 바로 전달돼요.',
-        formLink: '피드백 양식',
+        answer: '{github}에 이슈로 남겨 주세요. 구매나 라이선스 키 문의는 {email}로 메일 주세요.',
         shipped: '이미 반영된 내용은 {changelog}에서 볼 수 있어요.',
         changelogLink: '변경 로그',
       },
@@ -278,7 +283,7 @@ export const ko: Messages = {
     lead: '아쉽지만 안녕히 가세요. 왜 삭제하셨는지 알려 주실 수 있나요? 답변은 개발자에게 바로 전달되며 30초면 충분합니다.',
     reinstall: '실수로 삭제하셨나요? {link}',
     reinstallLink: 'Chrome 웹 스토어에서 다시 설치',
-    questions: '문의나 버그 제보는 {email}',
+    questions: '문의나 버그 제보는 {issues}',
     cloudBackup: 'Google 계정으로 로그인했다면 Firexport를 제거해도 클라우드 저장에 저장된 것은 지워지지 않습니다. 24개월 동안 바뀌지 않으면 삭제되며, 그 전에 삭제하려면 그 Google 계정 주소로 {email} 에 메일을 보내 주세요.',
     survey: {
       reasonLegend: 'Firexport를 삭제한 이유가 무엇인가요?',
@@ -315,21 +320,11 @@ export const ko: Messages = {
 
   feedback: {
     title: '피드백 보내기',
-    description: 'Firexport의 버그를 알리거나 아이디어를 제안하거나 궁금한 점을 물어보세요. 메시지는 개발자에게 바로 전달됩니다.',
-    lead: '버그, 아이디어, 궁금한 점이 있나요? 개발자에게 바로 전달됩니다.',
-    kindLegend: '주제',
-    kinds: { bug: '버그', idea: '아이디어', question: '질문', other: '기타' },
-    messageLabel: '내용',
-    messagePlaceholder: '무슨 일이 있었나요? 무엇이 있으면 좋을까요?',
-    emailLabel: '답장을 원하시면 이메일을 남겨 주세요',
-    emailPlaceholder: 'you@example.com',
-    send: '보내기',
-    sending: '보내는 중…',
-    failed: '메시지가 전송되지 않았습니다. 다시 시도하거나 {email}로 메일을 보내 주세요.',
-    thanksTitle: '감사합니다',
-    thanksBody: '메시지가 개발자에게 전달됐습니다. 이메일을 남기셨다면 그 주소로 답장을 드립니다.',
-    sendAnother: '하나 더 보내기',
-    orEmail: '메일이 편하신가요? {email}',
+    description: 'Firexport의 버그 제보, 아이디어 제안, 질문을 GitHub에서 받습니다.',
+    lead: '버그, 아이디어, 궁금한 점이 있나요? GitHub 이슈로 남겨 주세요. 한국어로 쓰셔도 됩니다.',
+    kinds: { bug: '버그 제보', idea: '아이디어 제안', question: '질문하기' },
+    browse: '올라온 이슈 보기',
+    private: '이슈는 공개됩니다. 구매나 라이선스 키처럼 공개하기 어려운 내용은 {email}로 메일을 보내 주세요.',
   },
 
   welcome: {
@@ -337,7 +332,7 @@ export const ko: Messages = {
     heading: 'Firexport 준비 완료!',
     lead: 'Firebase 콘솔에 새 버튼이 생겨요. 각각 무엇을 하는지 볼까요?',
     openConsole: 'Firebase 콘솔 열기',
-    questions: '궁금한 점은 {email}',
+    questions: '궁금한 점은 {issues}',
   },
 
   error: {

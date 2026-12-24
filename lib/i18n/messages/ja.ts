@@ -83,6 +83,7 @@ export const ja: Messages = {
       title: 'Firebase コンソールに、足りなかったツールを。',
       description: 'AI エージェントが Firebase を管理しても、コンソールは今も開くもの。足りない機能は Firexport が補います。',
       cta: '無料で Chrome に追加',
+      github: 'GitHub でオープンソース公開中',
     },
     reviews: {
       title: 'ユーザーの声',
@@ -217,6 +218,11 @@ export const ja: Messages = {
         answer:
           'Firexport は利用状況の分析データを Mixpanel に送信します。これには、Firebase コンソールにログインしているアカウントのメールアドレスと、コンソールのページの URL が含まれます。エクスポートしたファイルはブラウザ内で作られ、アップロードされることはありません。収集する情報はすべて{link}に記載しています。',
       },
+      openSource: {
+        question: 'Firexport はオープンソースですか？',
+        answer:
+          'はい。Pro を含む拡張機能のコードを、GPL-3.0 で {github} に公開しています。動作をコードで確かめたり、自分でビルドしたり、変更を送ったりできます。',
+      },
       collection: {
         question: 'コレクション全体や、サブコレクションもエクスポートできますか？',
         lines: [
@@ -255,8 +261,7 @@ export const ja: Messages = {
       },
       feedback: {
         question: 'フィードバックやバグ報告はどこから送れますか？',
-        answer: '{form}から送るか、{email} までメールでご連絡ください。開発者に直接届きます。',
-        formLink: 'フィードバック フォーム',
+        answer: '{github} に Issue を作成してください。ご購入やライセンスキーについては {email} までメールでご連絡ください。',
         shipped: 'これまでのリリース内容は{changelog}で確認できます。',
         changelogLink: '変更履歴',
       },
@@ -278,7 +283,7 @@ export const ja: Messages = {
     lead: 'ご利用ありがとうございました。差し支えなければ、削除した理由を教えてください。回答は開発者に直接届き、30 秒ほどで終わります。',
     reinstall: '誤って削除しましたか？ {link}',
     reinstallLink: 'Chrome ウェブストアから再インストール',
-    questions: 'ご質問やバグ報告は {email}',
+    questions: 'ご質問やバグ報告は {issues}',
     cloudBackup: 'Google アカウントでログインしていた場合、Firexport を削除してもクラウド保存に保存された内容は消えません。24 か月変更がなければ削除されます。それより前に削除するには、その Google アカウントのアドレスから {email} までメールしてください。',
     survey: {
       reasonLegend: 'Firexport を削除した理由は何ですか？',
@@ -315,21 +320,11 @@ export const ja: Messages = {
 
   feedback: {
     title: 'フィードバックを送る',
-    description: 'Firexport のバグ報告、アイデアの提案、ご質問はこちらから。メッセージは開発者に直接届きます。',
-    lead: 'バグ、アイデア、ご質問はありますか？ 開発者に直接届きます。',
-    kindLegend: 'トピック',
-    kinds: { bug: 'バグ', idea: 'アイデア', question: '質問', other: 'その他' },
-    messageLabel: '内容',
-    messagePlaceholder: '何が起きましたか？ 何があると便利ですか？',
-    emailLabel: '返信を希望する場合のみ、メールアドレスを入力してください',
-    emailPlaceholder: 'you@example.com',
-    send: '送信',
-    sending: '送信中…',
-    failed: 'メッセージを送信できませんでした。もう一度お試しいただくか、{email} までメールをお送りください。',
-    thanksTitle: 'ありがとうございます',
-    thanksBody: 'メッセージは開発者に届きました。メールアドレスを残された場合は、そちらに返信します。',
-    sendAnother: 'もう一件送る',
-    orEmail: 'メールの方がよろしければ {email}',
+    description: 'Firexport のバグ報告、アイデアの提案、ご質問は GitHub で受け付けています。',
+    lead: 'バグ、アイデア、ご質問はありますか？ GitHub に Issue を作成してください。日本語で構いません。',
+    kinds: { bug: 'バグを報告', idea: 'アイデアを提案', question: '質問する' },
+    browse: '既存の Issue を見る',
+    private: 'Issue は公開されます。ご購入やライセンスキーなど、公開したくない内容は {email} までメールでご連絡ください。',
   },
 
   welcome: {
@@ -337,7 +332,7 @@ export const ja: Messages = {
     heading: 'Firexport の準備ができました！',
     lead: 'Firebase コンソールに新しいボタンが増えます。それぞれの役目はこちら。',
     openConsole: 'Firebase コンソールを開く',
-    questions: 'ご質問は {email}',
+    questions: 'ご質問は {issues}',
   },
 
   error: {

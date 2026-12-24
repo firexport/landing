@@ -3,7 +3,7 @@ export const siteConfig = {
   title: 'Firexport',
   logoTitle: 'firexport',
   author: 'Firexport',
-  // The other way in besides the form (feedbackPath). The form and the extension's popup show this address.
+  // For purchases, license keys and anything else that must not be in a public issue (feedbackPath).
   supportEmail: 'jerry@firexport.dev',
   // pages/changelog/. The extension's popup links to it too, spelled out there, so the path is a contract with the
   // extension's repository.
@@ -13,7 +13,7 @@ export const siteConfig = {
   // pages/roadmap/: a letter on where Firexport is going, in every language. Older versions of the extension link to it
   // in their own language (`/roadmap/`, `/ko/roadmap/`, …), so keep the path and the locale prefixes.
   roadmapPath: '/roadmap/',
-  // pages/feedback/: the feedback form, linked from the footer. The extension's popup has its own copy of the form and
-  // does not link here.
+  // pages/feedback/: which issue to open on GitHub, linked from the footer. The issue chooser of the extension's
+  // repository links here for purchases and license keys, so keep the path.
   feedbackPath: '/feedback/',
 };

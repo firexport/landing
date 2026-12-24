@@ -1,14 +1,13 @@
 rules_version = '2';
 
 // Firestore (default) in firexport---prod. Two kinds of client write here through the REST API without signing in: this
-// site's /uninstalled page, with the removal survey (lib/uninstallSurvey.ts), and the feedback form, on this site's
-// /feedback/ page (lib/feedback.ts) and in the extension's toolbar popup (the extension repository's
-// entrypoints/background/api/feedback.api.ts). A visitor can create a survey or feedback document and nothing else: no
-// reads, no updates, no deletes, no other collection. Answers are read in the Firebase console, which the rules do not
-// apply to.
+// site's /uninstalled page, with the removal survey (lib/uninstallSurvey.ts), and the feedback form in the toolbar
+// popup of the extension up to 2.1.0. Later versions and this site's /feedback/ page open an issue on GitHub instead, so
+// the feedback rules can go once those versions are no longer in use. A visitor can create a survey or feedback document
+// and nothing else: no reads, no updates, no deletes, no other collection. Answers are read in the Firebase console,
+// which the rules do not apply to.
 //
-// The codes and limits mirror lib/uninstallSurvey.ts, lib/feedback.ts and the extension's utils/feedback.ts.
-// Change them together, then deploy:
+// The codes and limits of the survey mirror lib/uninstallSurvey.ts. Change them together, then deploy:
 //   firebase deploy --only firestore:rules
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -25,7 +24,7 @@ service cloud.firestore {
       allow create: if isFeedback(request.resource.data);
     }
 
-    // What `pnpm dev` here and the extension's dev build write to.
+    // What the extension's dev build wrote to.
     match /feedback_dev/{id} {
       allow create: if isFeedback(request.resource.data);
     }
@@ -51,7 +50,7 @@ service cloud.firestore {
         && isOptionalInstall(d);
     }
 
-    // `source` says where it was written: the extension's popup or this site's /feedback/ page. `kind` is
+    // `source` says where it was written: the extension's popup or, until 2026-12-24, this site's /feedback/ page. `kind` is
     // the topic the sender picked, if any.
     function isFeedback(d) {
       return d.keys().hasAll(['message', 'source', 'submitted_at'])
@@ -72,7 +71,7 @@ service cloud.firestore {
     }
 
     // What the extension knows about the installation: its ID (the Mixpanel distinct_id), version, browser
-    // and a language tag. The /feedback/ page sends only `lang`, the page's language.
+    // and a language tag.
     function isOptionalInstall(d) {
       return (!('install_id' in d) || (d.install_id is string
           && d.install_id.matches('[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}')))

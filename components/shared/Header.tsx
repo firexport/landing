@@ -5,8 +5,10 @@ import { headerNavLinks } from '@/data/config/headerNavLinks';
 import { useMessages } from '@/lib/i18n/react';
 import { extractLocale } from '@/lib/i18n/locale';
 import { usePageContext } from 'vike-react/usePageContext';
+import { GITHUB_URL } from '@/data/config/github';
 import { webStoreUrl } from '@/data/config/webStore';
 import { Button } from '@/components/shared/ui/button';
+import GithubIcon from '@/components/shared/GithubIcon';
 import Image from '@/components/shared/Image';
 import LanguageSelect from '@/components/shared/LanguageSelect';
 import Link from './Link';
@@ -43,7 +45,7 @@ const Header = ({ className }: { className?: string }) => {
             </div>
           </Link>
         </div>
-        <div className="flex items-center leading-5 gap-4 sm:gap-6">
+        <div className="flex items-center leading-5 gap-4">
           {headerNavLinks(m).map((link) => (
             <Link
               key={link.href}
@@ -55,6 +57,13 @@ const Header = ({ className }: { className?: string }) => {
           ))}
           {/* On phones the switcher is in the menu (MobileNav), so the header stays one line. */}
           <LanguageSelect className="hidden sm:inline-flex" />
+          {/* The repository, at every width: the mark alone up to `xl`, with its name from there on. */}
+          <Button size="sm" variant="outline" asChild className="w-9 px-0 xl:w-auto xl:px-3">
+            <a target="_blank" rel="noopener noreferrer" href={GITHUB_URL} aria-label="GitHub">
+              <GithubIcon className="h-5 w-5 xl:mr-2 xl:h-4 xl:w-4" />
+              <span className="hidden xl:inline">GitHub</span>
+            </a>
+          </Button>
           <Button size="sm" asChild className="hidden lg:inline-flex">
             <a target="_blank" rel="noreferrer" href={webStoreUrl('header', urlWithoutLocale)}>
               {m.nav.install}

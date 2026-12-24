@@ -2,7 +2,7 @@
 
 The source of [firexport.dev](https://firexport.dev), the website of [Firexport](https://github.com/firexport/firexport), a browser extension that adds export, import, editing and query tools to the Firebase Console.
 
-It is a static site in nine languages: the home page, guides, a blog, the changelog, the privacy policy, a feedback form, and the pages that the extension opens after you install or remove it. It is built with [Vike](https://vike.dev), React and Tailwind CSS.
+It is a static site in nine languages: the home page, guides, a blog, the changelog, the privacy policy, and the pages that the extension opens after you install or remove it. It is built with [Vike](https://vike.dev), React and Tailwind CSS.
 
 ## Run it
 
@@ -26,7 +26,7 @@ The site is then at `http://localhost:3000`.
 
 ### How your own build differs
 
-No settings are needed. Without the maintainer's token, a build records nothing: it has no Google Analytics and no Mixpanel events, and the forms say that your message was not sent. The fonts still come from Google Fonts. [`lib/officialBuild.ts`](lib/officialBuild.ts) is the switch, and [`.env.example`](.env.example) describes the token.
+No settings are needed. Without the maintainer's token, a build records nothing: it has no Google Analytics and no Mixpanel events, and the survey says that your answer was not sent. The fonts still come from Google Fonts. [`lib/officialBuild.ts`](lib/officialBuild.ts) is the switch, and [`.env.example`](.env.example) describes the token.
 
 ## Where things are
 
@@ -36,20 +36,20 @@ No settings are needed. Without the maintainer's token, a build records nothing:
 | `components` | What they are made of. `components/landing/console` draws the Firebase Console in HTML |
 | `lib/i18n/messages` | The words of the interface, one file per language |
 | `data/config` | Prices, guides, links and colors |
-| `firestore.rules` | What the two forms may write to Firestore |
+| `firestore.rules` | What the survey, and the feedback form of older versions of the extension, may write to Firestore |
 | `store-listing` | [The Chrome Web Store listing](store-listing/README.md), made from the same words and drawings |
 
 [docs/content.md](docs/content.md) says how each kind of content is written and what has to change together.
 
 ## What the official site records
 
-The pages use Google Analytics, except the two that the extension opens. Those send a few events to Mixpanel under the installation's ID instead. The two forms save what you write in Firestore, together with your language; the survey adds the installation's ID, the version and the browser. Visitors cannot read any of it back. The [privacy policy](https://firexport.dev/privacy/) has the details.
+The pages use Google Analytics, except the two that the extension opens. Those send a few events to Mixpanel under the installation's ID instead. The survey on the page that opens after you remove the extension saves your answers in Firestore, together with your language, the installation's ID, the version and the browser. Visitors cannot read any of it back. The [privacy policy](https://firexport.dev/privacy/) has the details.
 
 ## Contributing
 
-Corrections are welcome: a wrong fact in a guide, an awkward translation, a page that breaks on your screen. Please write issues and pull requests in English.
+Corrections are welcome: a wrong fact in a guide, an awkward translation, a page that breaks on your screen. Write pull requests in English. Issues can be in any language.
 
-`pnpm check` and `pnpm build` must pass; CI runs both. Bugs and ideas for the extension itself belong in [its own repository](https://github.com/firexport/firexport). Report vulnerabilities [privately](https://github.com/firexport/firexport/blob/main/SECURITY.md).
+`pnpm check` and `pnpm build` must pass; CI runs both. Bugs, ideas and questions about the extension itself belong in [its own repository](https://github.com/firexport/firexport/issues/new/choose). Report vulnerabilities [privately](https://github.com/firexport/firexport/blob/main/SECURITY.md).
 
 By submitting a contribution you agree to license its code under the GPL, version 3 or later, and you allow Firexport to use, change and publish its texts, translations and images.
 

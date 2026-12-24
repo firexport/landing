@@ -20,6 +20,7 @@ The locales are named like the store's: `en es pt_BR ja ko fr de zh_CN zh_TW`.
 | Description | The store's dashboard, per language | 16,000 characters |
 | Screenshots | The store's dashboard, per language | five, 1280×800 |
 | Small promo tile, marquee | The store's dashboard, once | 440×280, 1400×560 |
+| Support URL | The store's dashboard, once: `https://github.com/firexport/firexport/issues/new/choose` | |
 
 `docs.mjs` fails when a text is over its limit.
 
@@ -38,7 +39,9 @@ node store-listing/src/render.mjs    # the pictures; --locales=en,ko or --only=s
 node store-listing/src/docs.mjs      # the texts
 ```
 
-`render.mjs` needs macOS and Google Chrome in `/Applications`. It names every headline that wraps and every block that runs out of its picture. To see one picture, open `http://localhost:3101/?frame=screenshot-2&lang=ko`. The tiles are `small-promo-tile` and `marquee`.
+`render.mjs` needs macOS and Google Chrome in `/Applications`. It names every headline that wraps and every block that runs out of its picture. To see one picture, open `http://localhost:3101/?frame=screenshot-2&lang=ko`. The tiles are `small-promo-tile`, `marquee` and `social-preview`.
+
+`social-preview` is not for the store. It is the picture that a link to one of the [repositories](https://github.com/firexport) shows on other sites, uploaded in each repository's Settings → General → Social preview.
 
 After a change in `src/names.mjs`, run `docs.mjs` and paste the `messages.json` block into the extension.
 

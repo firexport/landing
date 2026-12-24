@@ -26,7 +26,7 @@ In the extension: `public/_locales/ko/messages.json`. They reach the store with 
 
 ## Description
 
-Developer dashboard → Store listing → ko. 1660/16000.
+Developer dashboard → Store listing → ko. 1811/16000.
 
 ```text
 Firebase 콘솔에 꼭 필요했던 도구들
@@ -73,6 +73,9 @@ Pro에서 달라지는 점
 
 Firexport는 어떤 정보를 수집하나요?
 Firexport는 사용 분석 데이터를 Mixpanel로 보내요. 여기에는 Firebase 콘솔에 로그인한 이메일 주소와 콘솔 페이지 주소가 포함돼요. 내보낸 파일은 브라우저 안에서 만들어지고, 어디에도 업로드되지 않아요. 수집하는 항목은 개인정보처리방침 (https://firexport.dev/privacy/)에 모두 나와 있어요.
+
+Firexport는 오픈소스인가요?
+네. Pro를 포함한 익스텐션 코드가 GPL-3.0으로 GitHub (https://github.com/firexport/firexport)에 공개돼 있어요. 무엇을 하는지 코드로 확인하고, 직접 빌드하고, 수정을 보낼 수 있어요.
 
 https://firexport.dev
 Firebase는 Google LLC의 상표입니다. Firexport는 Google과 제휴 관계가 없으며 Google의 보증을 받은 제품이 아닙니다.

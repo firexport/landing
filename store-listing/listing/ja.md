@@ -26,7 +26,7 @@ In the extension: `public/_locales/ja/messages.json`. They reach the store with 
 
 ## Description
 
-Developer dashboard → Store listing → ja. 1765/16000.
+Developer dashboard → Store listing → ja. 1912/16000.
 
 ```text
 Firebase コンソールに、足りなかったツールを。
@@ -73,6 +73,9 @@ Free と Pro の違い
 
 Firexport はどんな情報を収集しますか？
 Firexport は利用状況の分析データを Mixpanel に送信します。これには、Firebase コンソールにログインしているアカウントのメールアドレスと、コンソールのページの URL が含まれます。エクスポートしたファイルはブラウザ内で作られ、アップロードされることはありません。収集する情報はすべてプライバシーポリシー (https://firexport.dev/privacy/)に記載しています。
+
+Firexport はオープンソースですか？
+はい。Pro を含む拡張機能のコードを、GPL-3.0 で GitHub (https://github.com/firexport/firexport) に公開しています。動作をコードで確かめたり、自分でビルドしたり、変更を送ったりできます。
 
 https://firexport.dev
 Firebase は Google LLC の商標です。Firexport は Google と提携しておらず、Google の承認を受けたものでもありません。

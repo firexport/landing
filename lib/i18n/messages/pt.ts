@@ -84,6 +84,7 @@ export const pt: Messages = {
       description:
         'Agentes de IA gerenciam o Firebase, mas você ainda abre o console. O Firexport completa o que falta nele.',
       cta: 'Adicionar ao Chrome — é grátis',
+      github: 'Código aberto no GitHub',
     },
     reviews: {
       title: 'O que dizem os usuários',
@@ -239,6 +240,11 @@ export const pt: Messages = {
         answer:
           'O Firexport envia dados de uso para o Mixpanel, entre eles o e-mail com que você entrou no Console do Firebase e o endereço da página do console. Os arquivos que você exporta são gerados no seu navegador e não são enviados a lugar nenhum. A {link} lista tudo o que é coletado.',
       },
+      openSource: {
+        question: 'O Firexport é de código aberto?',
+        answer:
+          'Sim. O código da extensão, incluindo o Pro, está no {github} sob a licença GPL-3.0. Você pode ler o que ela faz, compilar por conta própria e enviar mudanças.',
+      },
       collection: {
         question: 'Posso exportar uma coleção inteira? E as subcoleções?',
         lines: [
@@ -277,8 +283,7 @@ export const pt: Messages = {
       },
       feedback: {
         question: 'Como envio feedback ou relato um bug?',
-        answer: 'Use o {form} ou escreva para {email}. Vai direto para o desenvolvedor.',
-        formLink: 'formulário de feedback',
+        answer: 'Abra uma issue no {github}. Para compra ou chave de licença, escreva para {email}.',
         shipped: 'Veja o que já saiu nas {changelog}.',
         changelogLink: 'novidades',
       },
@@ -300,7 +305,7 @@ export const pt: Messages = {
     lead: 'Que pena ver você ir. O que fez você remover a extensão? Sua resposta vai direto para o desenvolvedor e leva uns 30 segundos.',
     reinstall: 'Removeu sem querer? {link}',
     reinstallLink: 'Reinstalar pela Chrome Web Store',
-    questions: 'Dúvidas ou um bug para relatar? {email}',
+    questions: 'Dúvidas ou um bug para relatar? {issues}',
     cloudBackup: 'Se você entrou com o Google, remover o Firexport não apaga o que o salvamento na nuvem guardou: isso é excluído após 24 meses sem alterações. Para excluir antes, escreva para {email} a partir do endereço dessa conta do Google.',
     survey: {
       reasonLegend: 'O que fez você remover o Firexport?',
@@ -337,21 +342,11 @@ export const pt: Messages = {
 
   feedback: {
     title: 'Enviar feedback',
-    description: 'Relate um bug, sugira uma ideia ou tire uma dúvida sobre o Firexport. Sua mensagem vai direto para o desenvolvedor.',
-    lead: 'Um bug, uma ideia ou uma dúvida? Vai direto para o desenvolvedor.',
-    kindLegend: 'Assunto',
-    kinds: { bug: 'Bug', idea: 'Ideia', question: 'Dúvida', other: 'Outro' },
-    messageLabel: 'Mensagem',
-    messagePlaceholder: 'O que aconteceu ou o que ajudaria você?',
-    emailLabel: 'Seu e-mail, só se quiser uma resposta',
-    emailPlaceholder: 'voce@exemplo.com',
-    send: 'Enviar',
-    sending: 'Enviando…',
-    failed: 'Sua mensagem não foi enviada. Tente de novo ou escreva para {email}.',
-    thanksTitle: 'Obrigado',
-    thanksBody: 'Sua mensagem chegou ao desenvolvedor. Se deixou um e-mail, a resposta vai para ele.',
-    sendAnother: 'Enviar outra',
-    orEmail: 'Prefere e-mail? {email}',
+    description: 'Relate um bug, sugira uma ideia ou tire uma dúvida sobre o Firexport no GitHub.',
+    lead: 'Um bug, uma ideia ou uma dúvida? Abra uma issue no GitHub. Pode escrever em português.',
+    kinds: { bug: 'Relatar um bug', idea: 'Sugerir uma ideia', question: 'Tirar uma dúvida' },
+    browse: 'Ver as issues existentes',
+    private: 'As issues são públicas. Para compra, chave de licença ou algo particular, escreva para {email}.',
   },
 
   welcome: {
@@ -359,7 +354,7 @@ export const pt: Messages = {
     heading: 'O Firexport está pronto!',
     lead: 'Ele adiciona botões novos ao Console do Firebase. Veja o que eles fazem.',
     openConsole: 'Abrir o Console do Firebase',
-    questions: 'Dúvidas? {email}',
+    questions: 'Dúvidas? {issues}',
   },
 
   error: {

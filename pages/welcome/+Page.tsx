@@ -8,6 +8,7 @@ import { Button } from '@/components/shared/ui/button';
 import { CLOSE_UPS } from '@/components/landing/console/closeUps';
 import { HeroLayers } from '@/components/landing/console/HeroLayers';
 import { FEATURE_PLACES, PRODUCTS } from '@/components/landing/console/screens';
+import { GITHUB_ISSUES_NAME, NEW_ISSUE_URL } from '@/data/config/github';
 import { siteConfig } from '@/data/config/site';
 import { LOCALE_TAGS, localizePath, resolveLocale, type Locale } from '@/lib/i18n/locale';
 import { messagesFor } from '@/lib/i18n/messages';
@@ -184,9 +185,9 @@ function Welcome({ locale, track }: { locale: Locale; track: Track }) {
           {openConsole('bottom')}
           <p className="text-sm text-slate-500">
             {fill(m.questions, {
-              email: (
-                <a className="underline underline-offset-2" href={`mailto:${siteConfig.supportEmail}`}>
-                  {siteConfig.supportEmail}
+              issues: (
+                <a className="underline underline-offset-2" href={NEW_ISSUE_URL} target="_blank" rel="noopener noreferrer">
+                  {GITHUB_ISSUES_NAME}
                 </a>
               ),
             })}

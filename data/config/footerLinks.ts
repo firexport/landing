@@ -1,6 +1,7 @@
 import type { Messages } from '@/lib/i18n/messages';
 
 import { BLOG_PATH, hasBlogPosts } from './blog';
+import { GITHUB_URL } from './github';
 import { guidePath, guides, GUIDES_PATH } from './guides';
 import { siteConfig } from './site';
 
@@ -39,8 +40,9 @@ export function footerLinks(m: Messages): FooterColumn[] {
     {
       columnName: m.nav.support,
       links: [
-        // The feedback form, then email.
+        // The kinds of issue to open, the repository, then email.
         { href: siteConfig.feedbackPath, title: m.nav.feedback },
+        { href: GITHUB_URL, title: 'GitHub' },
         { href: `mailto:${siteConfig.supportEmail}`, title: siteConfig.supportEmail },
         // The extension's and this site's privacy policy.
         { href: siteConfig.privacyPath, title: m.nav.privacy },

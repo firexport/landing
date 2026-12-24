@@ -83,6 +83,7 @@ export const zh: Messages = {
       title: '补齐 Firebase 控制台缺的工具',
       description: 'AI 智能体管理 Firebase，但你还是会打开控制台。缺的功能，Firexport 补上。',
       cta: '免费添加到 Chrome',
+      github: '在 GitHub 上开源',
     },
     reviews: {
       title: '用户怎么说',
@@ -217,6 +218,11 @@ export const zh: Messages = {
         answer:
           'Firexport 会把使用统计发送到 Mixpanel，其中包括登录 Firebase 控制台的邮箱地址和控制台页面的网址。导出的文件在浏览器里生成，从不上传。收集的全部内容都列在{link}里。',
       },
+      openSource: {
+        question: 'Firexport 是开源的吗？',
+        answer:
+          '是的。扩展程序的代码（包括 Pro）以 GPL-3.0 许可证公开在 {github} 上。您可以查看它做了什么、自行构建，也可以提交修改。',
+      },
       collection: {
         question: '能导出整个集合吗？子集合呢？',
         lines: [
@@ -255,8 +261,7 @@ export const zh: Messages = {
       },
       feedback: {
         question: '怎么发送反馈或报告 bug？',
-        answer: '填写{form}，或发邮件到 {email}，开发者会直接收到。',
-        formLink: '反馈表单',
+        answer: '请在 {github} 上提交 issue。购买或许可证密钥相关问题，请发邮件到 {email}。',
         shipped: '已上线的内容见{changelog}。',
         changelogLink: '更新日志',
       },
@@ -278,7 +283,7 @@ export const zh: Messages = {
     lead: '很遗憾看到您离开。是什么让您卸载了它？您的回答会直接送达开发者，大约只需 30 秒。',
     reinstall: '不小心卸载了？{link}',
     reinstallLink: '从 Chrome 应用商店重新安装',
-    questions: '有问题或要报告错误？{email}',
+    questions: '有问题或要报告错误？{issues}',
     cloudBackup: '如果你用 Google 账号登录过，移除 Firexport 不会删除云端保存的内容；它会在 24 个月没有变更后被删除。如需提前删除，请用该 Google 账号的邮箱发邮件至 {email}。',
     survey: {
       reasonLegend: '是什么让您卸载了 Firexport？',
@@ -315,21 +320,11 @@ export const zh: Messages = {
 
   feedback: {
     title: '发送反馈',
-    description: '报告 Firexport 的错误、提出建议或提问。消息会直接送达开发者。',
-    lead: '发现错误、有想法或问题？会直接送达开发者。',
-    kindLegend: '类型',
-    kinds: { bug: '错误', idea: '建议', question: '问题', other: '其他' },
-    messageLabel: '内容',
-    messagePlaceholder: '发生了什么？什么会对您有帮助？',
-    emailLabel: '您的邮箱（仅在希望收到回复时填写）',
-    emailPlaceholder: 'you@example.com',
-    send: '发送',
-    sending: '发送中…',
-    failed: '消息未能发送。请重试，或发邮件至 {email}。',
-    thanksTitle: '谢谢您',
-    thanksBody: '您的消息已送达开发者。如果留了邮箱，我们会回复到该邮箱。',
-    sendAnother: '再发一条',
-    orEmail: '更喜欢用邮件？{email}',
+    description: '在 GitHub 上报告 Firexport 的错误、提出建议或提问。',
+    lead: '发现错误、有想法或问题？请在 GitHub 上提交 issue，可以用中文写。',
+    kinds: { bug: '报告错误', idea: '提出建议', question: '提问' },
+    browse: '查看已有的 issue',
+    private: 'issue 是公开的。购买、许可证密钥等不便公开的内容，请发邮件至 {email}。',
   },
 
   welcome: {
@@ -337,7 +332,7 @@ export const zh: Messages = {
     heading: 'Firexport 准备好了！',
     lead: '它会在 Firebase 控制台里加上新按钮。来看看它们能做什么。',
     openConsole: '打开 Firebase 控制台',
-    questions: '有疑问？{email}',
+    questions: '有疑问？{issues}',
   },
 
   error: {

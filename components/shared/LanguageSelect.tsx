@@ -28,7 +28,8 @@ export default function LanguageSelect({ className }: { className?: string }) {
             window.location.assign(localizePath(urlWithoutLocale, next));
           }
         }}
-        className="max-w-[10rem] cursor-pointer rounded-md border-0 bg-transparent py-1 pl-1 pr-8 text-sm focus:ring-primary-500"
+        // As wide as the chosen language, not the longest one, so that the header stays one line.
+        className="max-w-[10rem] [field-sizing:content] cursor-pointer rounded-md border-0 bg-transparent py-1 pl-1 pr-8 text-sm focus:ring-primary-500"
       >
         {LOCALES.map((option) => (
           <option key={option} value={option} lang={LOCALE_TAGS[option]}>

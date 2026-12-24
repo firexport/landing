@@ -38,11 +38,12 @@ import logo from '@/assets/logo.png';
 import { HeroLayers } from '@/components/landing/console/HeroLayers';
 import type { CloseUpKey } from '@/components/landing/console/closeUps';
 import { FEATURE_ORDER, SCREENS, type ScreenLabels, type SlideKey } from '@/components/landing/console/screens';
+import GithubIcon from '@/components/shared/GithubIcon';
 import { LOCALE_TAGS, LOCALES, type Locale } from '@/lib/i18n/locale';
 import { messagesFor, type Messages } from '@/lib/i18n/messages';
 import { cn } from '@/lib/utils';
 
-/** The frames and their sizes: the store's five screenshots (1280×800), small promo tile (440×280), marquee (1400×560). */
+/** The frames and their sizes: the store's five screenshots (1280×800), small promo tile (440×280), marquee (1400×560), and GitHub's social preview (1280×640). */
 export const FRAMES = {
   'screenshot-1': [1280, 800],
   'screenshot-2': [1280, 800],
@@ -51,6 +52,7 @@ export const FRAMES = {
   'screenshot-5': [1280, 800],
   'small-promo-tile': [440, 280],
   marquee: [1400, 560],
+  'social-preview': [1280, 640],
 } as const;
 
 type FrameName = keyof typeof FRAMES;
@@ -284,6 +286,26 @@ function Marquee({ home }: { home: Home }) {
   );
 }
 
+/** What a link to the repository shows on other sites. They cut the edges differently, so the words stay well inside. */
+function SocialPreview({ home }: { home: Home }) {
+  return (
+    <div className="relative flex h-[640px] w-[1280px] items-center overflow-hidden bg-background">
+      <Glow className="-right-20 bottom-0 left-[520px] top-24" />
+      <div className="relative flex w-[540px] shrink-0 flex-col gap-6 pl-20">
+        <Brand size={52} />
+        <h1 className="text-[50px] font-bold leading-[1.06] text-slate-900">{home.hero.title}</h1>
+        <p className="flex items-center gap-3 text-[22px] font-medium text-slate-900">
+          <GithubIcon className="size-7" />
+          Open source
+        </p>
+      </div>
+      <div className="relative -mr-24 ml-6 w-[900px] shrink-0 pt-24">
+        <HeroLayers />
+      </div>
+    </div>
+  );
+}
+
 function Frame({ name, locale }: { name: FrameName; locale: Locale }) {
   const home = messagesFor(locale).home;
   switch (name) {
@@ -293,6 +315,8 @@ function Frame({ name, locale }: { name: FrameName; locale: Locale }) {
       return <SmallPromoTile home={messagesFor('en').home} />;
     case 'marquee':
       return <Marquee home={messagesFor('en').home} />;
+    case 'social-preview':
+      return <SocialPreview home={messagesFor('en').home} />;
     default:
       return <Screenshot name={name} home={home} />;
   }
@@ -301,7 +325,7 @@ function Frame({ name, locale }: { name: FrameName; locale: Locale }) {
 const params = new URLSearchParams(location.search);
 const name = (params.get('frame') ?? 'screenshot-1') as FrameName;
 const locale = (LOCALES as readonly string[]).includes(params.get('lang') ?? '') ? (params.get('lang') as Locale) : 'en';
-const tiles = name === 'small-promo-tile' || name === 'marquee';
+const tiles = name === 'small-promo-tile' || name === 'marquee' || name === 'social-preview';
 document.documentElement.lang = LOCALE_TAGS[tiles ? 'en' : locale];
 document.body.style.width = `${FRAMES[name][0]}px`;
 document.body.style.height = `${FRAMES[name][1]}px`;
