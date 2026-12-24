@@ -536,16 +536,28 @@ export default function Page() {
             close it.
           </p>
 
-          <h3 id="feedback">Feedback form</h3>
+          <h3 id="feedback">Feedback</h3>
           <p>
-            If you send feedback from the Firexport toolbar popup or from{' '}
-            <a href="/feedback/">firexport.dev/feedback</a>, we store your message, the topic you picked, your email
-            address if you choose to give it, and the language of the page, in our Firestore database on Google Cloud
-            (Firebase). From the popup, Firexport adds its version, your browser and your installation ID, so we can
-            look into what happened; in Firefox, the installation ID is left out if you turned off “technical and
+            Feedback goes to <a href="https://github.com/firexport/firexport/issues">Firexport’s issues on GitHub</a>.
+            The links in the Firexport toolbar popup and on <a href="/feedback/">firexport.dev/feedback</a> open a new
+            issue there. The popup’s link for a bug fills in your Firexport version, your browser’s name and version, and
+            the language Firexport is shown in, which you can change. The link Firexport shows in the console after an
+            unexpected error adds which screen it was, what failed and a short error code, and none of your data. Nothing
+            is posted until you submit the issue. An issue is public, and GitHub handles it under the{' '}
+            <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">
+              GitHub privacy statement
+            </a>
+            .
+          </p>
+          <p>
+            Firexport 2.1.0 and earlier have a feedback form in the popup instead, and firexport.dev/feedback had one until
+            December 24, 2026. If you send a message with that form, we store your message, the topic you picked, your
+            email address if you choose to give it, and the language of the page, in our Firestore database on Google
+            Cloud (Firebase). From the popup, Firexport adds its version, your browser and your installation ID, so we
+            can look into what happened; in Firefox, the installation ID is left out if you turned off “technical and
             interaction data”. It never adds your Firebase Console email or the console page address. We use your
             email only to reply to you. A message you have started but not sent stays in your browser until you send
-            it.
+            it, or until Firexport updates to a version without the form.
           </p>
 
           <h3 id="cloud-save">Cloud save</h3>

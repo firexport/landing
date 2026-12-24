@@ -21,7 +21,7 @@ const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
 
 const SCREENSHOTS = ['screenshot-1', 'screenshot-2', 'screenshot-3', 'screenshot-4', 'screenshot-5'];
-const TILES = { 'small-promo-tile': [440, 280], marquee: [1400, 560] };
+const TILES = { 'small-promo-tile': [440, 280], marquee: [1400, 560], 'social-preview': [1280, 640] };
 
 const args = Object.fromEntries(
   process.argv.slice(2).map((arg) => {

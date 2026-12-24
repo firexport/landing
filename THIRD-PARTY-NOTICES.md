@@ -8,6 +8,7 @@ Parts of this repository come from the projects below. The packages in `package.
 - [shadcn/ui](https://github.com/shadcn-ui/ui), through Page UI: `components/shared/ui` and `lib/utils.ts`. Copyright (c) 2023 shadcn
 - [Tailwind Next.js Starter Blog](https://github.com/timlrx/tailwind-nextjs-starter-blog), through Page UI: the header, its menu on phones and the links. Copyright (c) 2021 Timothy Lin
 - [Bati](https://github.com/vikejs/bati): `eslint.config.js`, `tsconfig.json` and the first versions of `vite.config.ts` and `pages/+config.ts`. Copyright (c) 2023-present Joël Charles
+- [Octicons](https://github.com/primer/octicons): the GitHub mark in `components/shared/GithubIcon.tsx`. Copyright (c) GitHub Inc. The mark itself is a trademark of GitHub
 
 > Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 >

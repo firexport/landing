@@ -13,7 +13,7 @@
 //   behind the `englishOnly` notice. The guides, the posts and the letter have one file per language next to their
 //   page.
 
-import type { FeedbackKind } from '@/lib/feedback';
+import type { IssueKind } from '@/data/config/github';
 import type { FirestoreSurface, RemovalReason } from '@/lib/uninstallSurvey';
 
 export const en = {
@@ -138,6 +138,8 @@ export const en = {
        *  what it lacks. */
       description: 'AI agents manage Firebase. You still open the console. Firexport fills the gaps.',
       cta: 'Add to Chrome — it’s free',
+      /** The button to the repository, next to `cta` and in the closing section. Says that Firexport is open source. */
+      github: 'Open source on GitHub',
     },
     /**
      * The reviews section, before #features: real quotes, left in English as written (pages/index/+Page.tsx `REVIEWS`).
@@ -292,7 +294,7 @@ export const en = {
       },
     },
     faqTitle: 'FAQ',
-    /** In this order. Each answer is lines, drawn one under the other; `data` and `feedback` are built with their links. */
+    /** In this order. Each answer is lines, drawn one under the other; `data`, `openSource` and `feedback` are built with their links. */
     faq: {
       free: {
         question: 'Is Firexport free?',
@@ -321,6 +323,12 @@ export const en = {
         /** `{link}` is `privacyLink` as a link to the privacy policy: the policy's summary in short. */
         answer:
           'Firexport sends usage analytics to Mixpanel, including the email address signed in to the Firebase console and the address of the console page. The files you export are made in your browser and never uploaded. The {link} lists everything it collects.',
+      },
+      openSource: {
+        question: 'Is Firexport open source?',
+        /** `{github}` is the word GitHub as a link to the repository. */
+        answer:
+          'Yes. The extension’s code, Pro included, is on {github} under the GPL-3.0. You can read what it does, build it yourself and send changes.',
       },
       collection: {
         question: 'Can I export a whole collection, or its subcollections?',
@@ -360,9 +368,8 @@ export const en = {
       },
       feedback: {
         question: 'How can I send feedback or report a bug?',
-        /** `{form}` is `formLink` as a link to /feedback/, `{email}` the support address as a mail link. */
-        answer: 'Use the {form} or email {email}. It goes straight to the developer.',
-        formLink: 'feedback form',
+        /** `{github}` is the word GitHub as a link to a new issue, `{email}` the support address as a mail link. */
+        answer: 'Open an issue on {github}. For a purchase or a license key, email {email} instead.',
         /** `{changelog}` is `changelogLink` as a link to the changelog. */
         shipped: 'What already shipped is in the {changelog}.',
         changelogLink: 'changelog',
@@ -388,8 +395,8 @@ export const en = {
     /** `{link}` is `reinstallLink` as a link to the Chrome Web Store. */
     reinstall: 'Removed it by accident? {link}',
     reinstallLink: 'Reinstall from the Chrome Web Store',
-    /** `{email}` is the support address as a mail link. */
-    questions: 'Questions or a bug to report? {email}',
+    /** `{issues}` is "GitHub Issues" as a link to a new issue. */
+    questions: 'Questions or a bug to report? {issues}',
     /** `{email}` is the support address as a mail link. Shown to everyone: the page can’t tell whether backup was on. */
     cloudBackup: 'If you signed in with Google, removing Firexport doesn’t delete what cloud save stored: it is deleted after 24 months without a change. To delete it sooner, email {email} from that Google account’s address.',
     survey: {
@@ -427,28 +434,17 @@ export const en = {
     },
   },
 
-  /** /feedback/ — the form the footer links to. The extension's popup has the same form in the same words (its
-   *  `popup.feedback*`), and both write to the same Firestore collection (lib/feedback.ts). */
+  /** /feedback/ — where the footer links to: the kinds of issue to open on GitHub. The extension's popup has the same
+   *  links in the same words (its `popup.feedback*`). */
   feedback: {
     title: 'Send feedback',
-    description: 'Report a bug, suggest an idea or ask a question about Firexport. Your message goes straight to the developer.',
-    lead: 'A bug, an idea or a question? It goes straight to the developer.',
-    kindLegend: 'Topic',
-    /** By the code stored in Firestore (lib/feedback.ts). */
-    kinds: { bug: 'Bug', idea: 'Idea', question: 'Question', other: 'Other' } satisfies Record<FeedbackKind, string>,
-    messageLabel: 'Message',
-    messagePlaceholder: 'What happened, or what would help?',
-    emailLabel: 'Your email, only if you’d like a reply',
-    emailPlaceholder: 'you@example.com',
-    send: 'Send',
-    sending: 'Sending…',
+    description: 'Report a bug, suggest an idea or ask a question about Firexport on GitHub.',
+    /** The other languages add that an issue can be written in them: the forms on GitHub are in English. */
+    lead: 'A bug, an idea or a question? Open an issue on GitHub.',
+    kinds: { bug: 'Report a bug', idea: 'Suggest an idea', question: 'Ask a question' } satisfies Record<IssueKind, string>,
+    browse: 'Browse existing issues',
     /** `{email}` is the support address as a mail link. */
-    failed: 'Your message wasn’t sent. Try again, or email {email}.',
-    thanksTitle: 'Thank you',
-    thanksBody: 'Your message went to the developer. If you left an email, you’ll hear back there.',
-    sendAnother: 'Send another',
-    /** `{email}` is the support address as a mail link. Email is still a way in. */
-    orEmail: 'Prefer email? {email}',
+    private: 'Issues are public. For a purchase, a license key or anything private, email {email}.',
   },
 
   /** /welcome/ — the page the extension opens after a fresh install: pictures that show what Firexport adds to the
@@ -459,8 +455,8 @@ export const en = {
     heading: 'Firexport is ready!',
     lead: 'It adds new buttons to your Firebase console. Here’s what they do.',
     openConsole: 'Open the Firebase console',
-    /** `{email}` is the support address as a mail link. */
-    questions: 'Questions? {email}',
+    /** `{issues}` is "GitHub Issues" as a link to a new issue. */
+    questions: 'Questions? {issues}',
   },
 
   error: {

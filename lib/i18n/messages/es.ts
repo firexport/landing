@@ -83,6 +83,7 @@ export const es: Messages = {
       title: 'Las herramientas que le faltan a Firebase console',
       description: 'Los agentes de IA administran Firebase, pero tú sigues abriendo la consola. Firexport completa lo que le falta.',
       cta: 'Agregar a Chrome — es gratis',
+      github: 'Código abierto en GitHub',
     },
     reviews: {
       title: 'Lo que dicen los usuarios',
@@ -238,6 +239,11 @@ export const es: Messages = {
         answer:
           'Firexport envía datos de uso a Mixpanel, incluidos el correo de la cuenta con la que iniciaste sesión en Firebase console y la URL de la página de la consola. Los archivos que exportas se generan en tu navegador y nunca se suben. La {link} detalla todo lo que recopila.',
       },
+      openSource: {
+        question: '¿Firexport es de código abierto?',
+        answer:
+          'Sí. El código de la extensión, incluido Pro, está en {github} con la licencia GPL-3.0. Puedes leer qué hace, compilarla tú mismo y enviar cambios.',
+      },
       collection: {
         question: '¿Puedo exportar una colección entera o sus subcolecciones?',
         lines: [
@@ -276,8 +282,7 @@ export const es: Messages = {
       },
       feedback: {
         question: '¿Cómo envío comentarios o reporto un error?',
-        answer: 'Usa el {form} o escribe a {email}. Llega directo al desarrollador.',
-        formLink: 'formulario de comentarios',
+        answer: 'Abre un issue en {github}. Para una compra o una clave de licencia, escribe a {email}.',
         shipped: 'Lo que ya salió está en {changelog}.',
         changelogLink: 'Novedades',
       },
@@ -299,7 +304,7 @@ export const es: Messages = {
     lead: 'Lamentamos que te vayas. ¿Qué te llevó a eliminarlo? Tu respuesta llega directamente al desarrollador y toma unos 30 segundos.',
     reinstall: '¿Lo eliminaste por accidente? {link}',
     reinstallLink: 'Reinstalar desde Chrome Web Store',
-    questions: '¿Preguntas o un error que informar? {email}',
+    questions: '¿Preguntas o un error que informar? {issues}',
     cloudBackup: 'Si iniciaste sesión con Google, quitar Firexport no borra lo que guardó el guardado en la nube: se elimina tras 24 meses sin cambios. Para eliminarlo antes, escribe a {email} desde la dirección de esa cuenta de Google.',
     survey: {
       reasonLegend: '¿Qué te llevó a eliminar Firexport?',
@@ -336,21 +341,11 @@ export const es: Messages = {
 
   feedback: {
     title: 'Enviar comentarios',
-    description: 'Informa de un error, sugiere una idea o haz una pregunta sobre Firexport. Tu mensaje llega directamente al desarrollador.',
-    lead: '¿Un error, una idea o una pregunta? Llega directamente al desarrollador.',
-    kindLegend: 'Tema',
-    kinds: { bug: 'Error', idea: 'Idea', question: 'Pregunta', other: 'Otro' },
-    messageLabel: 'Mensaje',
-    messagePlaceholder: '¿Qué pasó o qué te ayudaría?',
-    emailLabel: 'Tu correo, solo si quieres una respuesta',
-    emailPlaceholder: 'tu@ejemplo.com',
-    send: 'Enviar',
-    sending: 'Enviando…',
-    failed: 'Tu mensaje no se envió. Inténtalo de nuevo o escribe a {email}.',
-    thanksTitle: 'Gracias',
-    thanksBody: 'Tu mensaje llegó al desarrollador. Si dejaste un correo, recibirás la respuesta allí.',
-    sendAnother: 'Enviar otro',
-    orEmail: '¿Prefieres el correo? {email}',
+    description: 'Informa de un error, sugiere una idea o haz una pregunta sobre Firexport en GitHub.',
+    lead: '¿Un error, una idea o una pregunta? Abre un issue en GitHub. Puedes escribir en español.',
+    kinds: { bug: 'Informar de un error', idea: 'Sugerir una idea', question: 'Hacer una pregunta' },
+    browse: 'Ver los issues existentes',
+    private: 'Los issues son públicos. Para una compra, una clave de licencia o algo privado, escribe a {email}.',
   },
 
   welcome: {
@@ -358,7 +353,7 @@ export const es: Messages = {
     heading: '¡Firexport está listo!',
     lead: 'Agrega botones nuevos a tu Firebase console. Esto es lo que hacen.',
     openConsole: 'Abrir la Firebase console',
-    questions: '¿Preguntas? {email}',
+    questions: '¿Preguntas? {issues}',
   },
 
   error: {

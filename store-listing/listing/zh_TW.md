@@ -26,7 +26,7 @@ In the extension: `public/_locales/zh_TW/messages.json`. They reach the store wi
 
 ## Description
 
-Developer dashboard → Store listing → zh_TW. 1317/16000.
+Developer dashboard → Store listing → zh_TW. 1445/16000.
 
 ```text
 Firebase 控制台早該有的工具
@@ -73,6 +73,9 @@ Pro 比 Free 多了什麼
 
 Firexport 會收集哪些資料？
 Firexport 會將使用分析資料傳送到 Mixpanel，包括登入 Firebase 控制台的電子郵件地址，以及控制台頁面的網址。匯出的檔案在你的瀏覽器裡產生，完全不會上傳。完整的收集項目請見隱私權政策 (https://firexport.dev/privacy/)。
+
+Firexport 是開源的嗎？
+是的。擴充功能的程式碼（包括 Pro）以 GPL-3.0 授權公開在 GitHub (https://github.com/firexport/firexport) 上。你可以查看它做了什麼、自行建置，也可以提交修改。
 
 https://firexport.dev
 Firebase 是 Google LLC 的商標。Firexport 與 Google 並無關聯，也未獲 Google 認可。

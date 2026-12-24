@@ -1,11 +1,13 @@
 import React from 'react'
 
+import GithubIcon from '@/components/shared/GithubIcon';
 import Image from '@/components/shared/Image';
 import { cn } from '@/lib/utils';
 import { MailIcon } from 'lucide-react';
 
 import { usePageContext } from 'vike-react/usePageContext';
 
+import { GITHUB_URL } from '@/data/config/github';
 import { siteConfig } from '@/data/config/site';
 import { extractLocale, LOCALE_NAMES, LOCALE_TAGS, LOCALES, localizePath } from '@/lib/i18n/locale';
 import { useLocale, useMessages } from '@/lib/i18n/react';
@@ -130,6 +132,11 @@ export default function Footer({ className }: { className?: string }) {
           </nav>
 
           <div className="mb-3 flex flex-wrap justify-center gap-4">
+            <Button variant="ghost" size="icon" asChild>
+              <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                <GithubIcon className="w-6 h-6" />
+              </a>
+            </Button>
             <a href={`mailto:${siteConfig.supportEmail}`}>
               <Button variant="ghost" size="icon" aria-label="Email">
                 <MailIcon className="w-6 h-6" />

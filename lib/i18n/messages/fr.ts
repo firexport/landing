@@ -84,6 +84,7 @@ export const fr: Messages = {
       description:
         'Les agents IA gèrent Firebase, mais vous ouvrez toujours la console. Firexport comble ce qui lui manque.',
       cta: 'Ajouter à Chrome — c’est gratuit',
+      github: 'Open source sur GitHub',
     },
     reviews: {
       title: 'Ce qu’en disent les utilisateurs',
@@ -251,6 +252,11 @@ export const fr: Messages = {
         answer:
           'Firexport envoie des statistiques d’utilisation à Mixpanel, dont l’adresse e-mail du compte connecté à la console Firebase et l’URL de la page de la console. Les fichiers que vous exportez sont créés dans votre navigateur et ne sont jamais envoyés sur un serveur. La {link} détaille tout ce qui est collecté.',
       },
+      openSource: {
+        question: 'Firexport est-il open source ?',
+        answer:
+          'Oui. Le code de l’extension, Pro compris, est sur {github} sous licence GPL-3.0. Vous pouvez lire ce qu’elle fait, la compiler vous-même et proposer des modifications.',
+      },
       collection: {
         question: 'Puis-je exporter une collection entière, ou ses sous-collections ?',
         lines: [
@@ -291,8 +297,7 @@ export const fr: Messages = {
       },
       feedback: {
         question: 'Comment donner mon avis ou signaler un bug ?',
-        answer: 'Passez par le {form} ou écrivez à {email}. Votre message arrive directement au développeur.',
-        formLink: 'formulaire de commentaires',
+        answer: 'Ouvrez une issue sur {github}. Pour un achat ou une clé de licence, écrivez plutôt à {email}.',
         shipped: 'Pour voir ce qui est déjà sorti, consultez les {changelog}.',
         changelogLink: 'nouveautés',
       },
@@ -314,7 +319,7 @@ export const fr: Messages = {
     lead: 'Dommage de vous voir partir. Qu’est-ce qui vous a poussé à le supprimer ? Votre réponse arrive directement au développeur et prend environ 30 secondes.',
     reinstall: 'Supprimé par erreur ? {link}',
     reinstallLink: 'Réinstaller depuis le Chrome Web Store',
-    questions: 'Une question ou un bug à signaler ? {email}',
+    questions: 'Une question ou un bug à signaler ? {issues}',
     cloudBackup: 'Si vous vous étiez connecté avec Google, retirer Firexport ne supprime pas ce que l’enregistrement dans le cloud a conservé : c’est supprimé après 24 mois sans modification. Pour le supprimer plus tôt, écrivez à {email} depuis l’adresse de ce compte Google.',
     survey: {
       reasonLegend: 'Qu’est-ce qui vous a poussé à supprimer Firexport ?',
@@ -351,21 +356,11 @@ export const fr: Messages = {
 
   feedback: {
     title: 'Envoyer un commentaire',
-    description: 'Signalez un bug, proposez une idée ou posez une question sur Firexport. Votre message arrive directement au développeur.',
-    lead: 'Un bug, une idée ou une question ? Votre message arrive directement au développeur.',
-    kindLegend: 'Sujet',
-    kinds: { bug: 'Bug', idea: 'Idée', question: 'Question', other: 'Autre' },
-    messageLabel: 'Message',
-    messagePlaceholder: 'Que s’est-il passé, ou qu’est-ce qui vous aiderait ?',
-    emailLabel: 'Votre e-mail, seulement si vous souhaitez une réponse',
-    emailPlaceholder: 'vous@exemple.com',
-    send: 'Envoyer',
-    sending: 'Envoi…',
-    failed: 'Votre message n’a pas été envoyé. Réessayez, ou écrivez à {email}.',
-    thanksTitle: 'Merci',
-    thanksBody: 'Votre message est arrivé au développeur. Si vous avez laissé un e-mail, la réponse vous y parviendra.',
-    sendAnother: 'En envoyer un autre',
-    orEmail: 'Vous préférez l’e-mail ? {email}',
+    description: 'Signalez un bug, proposez une idée ou posez une question sur Firexport, sur GitHub.',
+    lead: 'Un bug, une idée ou une question ? Ouvrez une issue sur GitHub. Vous pouvez écrire en français.',
+    kinds: { bug: 'Signaler un bug', idea: 'Proposer une idée', question: 'Poser une question' },
+    browse: 'Voir les issues existantes',
+    private: 'Les issues sont publiques. Pour un achat, une clé de licence ou un sujet privé, écrivez à {email}.',
   },
 
   welcome: {
@@ -373,7 +368,7 @@ export const fr: Messages = {
     heading: 'Firexport est prêt !',
     lead: 'Il ajoute de nouveaux boutons à votre console Firebase. Voici ce qu’ils font.',
     openConsole: 'Ouvrir la console Firebase',
-    questions: 'Des questions ? {email}',
+    questions: 'Des questions ? {issues}',
   },
 
   error: {

@@ -91,20 +91,17 @@ It describes kinds of data: what is collected, why, who receives it, how long it
 
 Change it for a new kind of data, a new recipient, a new purpose, a new page that records something or a new Google permission. An event that carries only what the policy already describes needs no change. Set `updated` in `pages/privacy/updated.ts`, and deploy the text together with the release it describes.
 
-## Forms
+## Feedback
 
-`/feedback/` and the survey on `/uninstalled/` write from the browser straight to Firestore in `firexport---prod`, without an SDK and without signing in (`lib/firestoreRest.ts`). `firestore.rules` makes that safe: a visitor can only create a document with known fields, and can read nothing.
+Bugs, ideas and questions are issues in the extension's repository. `/feedback/` and the extension's popup link to the same three issue forms, by the file names in its `.github/ISSUE_TEMPLATE`. Here the names are in `data/config/github.ts`, and in the extension in `utils/github.ts`: change all three together. Issues are public, so both places also show the email address, for purchases and license keys.
 
-| Form | Collection | In `pnpm dev` | Code |
-|---|---|---|---|
-| Feedback | `feedback` | `feedback_dev` | `lib/feedback.ts` |
-| Survey | `uninstall_feedback` | `uninstall_feedback_dev` | `lib/uninstallSurvey.ts` |
+## Survey
 
-The extension's popup has the same feedback form (`utils/feedback.ts` there).
+The survey on `/uninstalled/` writes from the browser straight to Firestore in `firexport---prod`, without an SDK and without signing in (`lib/firestoreRest.ts`). `firestore.rules` makes that safe: a visitor can only create a document with known fields, and can read nothing.
 
-The names of the fields, the choices and the length limits are written down in the code, in the rules and, for feedback, in the extension. Change them together and deploy the rules with `firebase deploy --only firestore:rules`. If the rules refuse a message, the form says that it was not sent and shows the email address.
+Answers go to `uninstall_feedback`, and to `uninstall_feedback_dev` in `pnpm dev`. The names of the fields, the choices and the length limits are written down in `lib/uninstallSurvey.ts` and in the rules. Change them together and deploy the rules with `firebase deploy --only firestore:rules`. If the rules refuse an answer, the form says that it was not sent and shows the email address.
 
-The feedback form is disabled until React has taken over the page. A form sent before that would put the message into the address bar.
+The rules also accept `feedback`: the popup of the extension up to version 2.1.0 has a feedback form that writes there. Keep that part until those versions are no longer in use.
 
 To collect answers in a fork, change `DATABASE` in `lib/firestoreRest.ts` to your own project, deploy the rules there, and adjust the switch in `lib/officialBuild.ts`.
 

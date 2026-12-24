@@ -26,7 +26,7 @@ In the extension: `public/_locales/en/messages.json`. They reach the store with 
 
 ## Description
 
-Developer dashboard → Store listing → en. 2395/16000.
+Developer dashboard → Store listing → en. 2599/16000.
 
 ```text
 The missing toolkit for the Firebase Console
@@ -73,6 +73,9 @@ What Pro adds
 
 What does Firexport collect?
 Firexport sends usage analytics to Mixpanel, including the email address signed in to the Firebase console and the address of the console page. The files you export are made in your browser and never uploaded. The privacy policy (https://firexport.dev/privacy/) lists everything it collects.
+
+Is Firexport open source?
+Yes. The extension’s code, Pro included, is on GitHub (https://github.com/firexport/firexport) under the GPL-3.0. You can read what it does, build it yourself and send changes.
 
 https://firexport.dev
 Firebase is a trademark of Google LLC. Firexport is not affiliated with or endorsed by Google.

@@ -2,13 +2,14 @@ import "@/pages/index/index.css";
 
 import React from 'react';
 
-import { FeedbackForm } from '@/components/feedback/FeedbackForm';
+import { FeedbackLinks } from '@/components/feedback/FeedbackLinks';
 import Header from '@/components/shared/Header';
 import Footer from '@/components/shared/Footer';
 import { useLocalizePath, useMessages } from '@/lib/i18n/react';
 
-// The feedback form (lib/feedback.ts), linked from the footer. One page per locale like the other site pages
-// (/ko/feedback/ …): the form, its messages and the language sent with an answer follow the page.
+// Where to send feedback: issues in the extension's repository (data/config/github.ts), and email for what must not be
+// public. Linked from the footer. One page per locale like the other site pages (/ko/feedback/ …). Until 2026-12-24 it
+// was a form that wrote to Firestore.
 export default function Page() {
   const m = useMessages();
   const localize = useLocalizePath();
@@ -30,7 +31,7 @@ export default function Page() {
             <p className="text-gray-600 dark:text-gray-300">{m.feedback.lead}</p>
           </div>
 
-          <FeedbackForm />
+          <FeedbackLinks />
         </div>
       </main>
 
